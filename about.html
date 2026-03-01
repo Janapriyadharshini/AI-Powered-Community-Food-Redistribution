@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | FoodNet</title>
+
+  <!-- ✅ Updated CSS/JS paths to use Flask url_for -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Additional styling for About page */
+    .about-hero {
+      background: url('{{ url_for('static', filename='assets/about-bg.jpg') }}');
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .about-hero .hero-overlay {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      text-align: center;
+      color: #fff;
+      border-radius: 15px;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .about-hero h2 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .about-hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .about-content {
+      padding: 60px 20px;
+      background-color: var(--section-bg);
+    }
+
+    .about-content .container {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .about-content h3 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--text-color);
+    }
+
+    /* Updated Team Section Styling */
+.team-section {
+  background: #fafafa;
+  padding: 70px 20px;
+  text-align: center;
+  border-top: 2px solid var(--primary);
+}
+
+.team-section h3 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.team-card {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff, #f9f9f9);
+  border-radius: 16px;
+  padding: 35px 40px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  max-width: 350px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+}
+
+.team-card img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 3px solid var(--primary);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.team-card h4 {
+  font-size: 1.5rem;
+  color: #222;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.team-card p {
+  font-size: 1.1rem;
+  color: #555;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.creator-bio {
+  margin-top: 15px;
+  font-style: italic;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.social-links {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-links a {
+  font-size: 1.5rem;
+  color: var(--primary);
+  transition: color 0.3s ease, transform 0.3s ease;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  color: #0056b3; /* Darker shade on hover */
+  transform: scale(1.2);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+ 
+   {% include 'navbar.html' %}
+
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="hero-overlay">
+      <h2 data-aos="fade-up">About FoodNet</h2>
+      <p data-aos="fade-up" data-aos-delay="200">Connecting surplus food to those in need using AI & community power.</p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="about-content">
+    <div class="container">
+      <div class="mission" data-aos="fade-right">
+        <h3>Our Mission</h3>
+        <p>FoodNet is an AI-powered platform that reduces food waste by redistributing excess food to communities in need. We aim to build a hunger-free, waste-free future by connecting donors, volunteers, and beneficiaries through smart systems.</p>
+      </div>
+      <div class="vision" data-aos="fade-left">
+        <h3>Our Vision</h3>
+        <p>We envision a world where no food goes to waste and no one sleeps hungry. With real-time tracking, AI spoilage detection, and geo-routing, we bring impact, efficiency, and compassion together.</p>
+      </div>
+    </div>
+  </section>
+
+ <!-- Team Card -->
+<section class="team-section">
+  <h3 data-aos="zoom-in">Meet the Creator</h3>
+  <div class="team-card" data-aos="flip-up">
+    <img src="{{ url_for('static', filename='assets/icons/logo.png') }}" alt="Creator">
+    <h4>JanaPriyadharshini</h4>
+    <p>Developer & Innovator of FoodNet</p>
+    <p class="creator-bio">
+      Jana Priya is passionate about leveraging AI and technology to create sustainable solutions that combat food waste and hunger. With expertise in machine learning and community engagement, she leads the development of FoodNet to connect surplus food with those in need.
+    </p>
+    <div class="social-links">
+      <a href="https://github.com/yourprofile" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://twitter.com/yourprofile" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="mailto:janapriya@example.com" title="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+</section>
+{% include 'footer.html' %}
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  <!-- Scroll to Top Button -->
+  <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">↑</button>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodNet – AI Powered Food Redistribution</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/logo.png') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" data-aos="fade-down">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="FoodNet Logo" class="logo">
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}" class="active">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    </nav>
+    <div id="theme-toggle" onclick="toggleTheme()">🌗</div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content" data-aos="fade-up">
+      <h1>FoodNet</h1>
+      <p>Redistribute Excess Food to the Needy Using AI & Community Power</p>
+      <a href="#features" class="cta-button" data-aos="zoom-in" data-aos-delay="200">Start Donating</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <h2 data-aos="fade-up">Key Features</h2>
+    <div class="feature-grid">
+      <div class="feature" data-aos="fade-right">
+        <img src="{{ url_for('static', filename='assets/icons/ai.png') }}" alt="AI Detection">
+        <h3>Spoilage Detection</h3>
+        <p>AI-powered image analysis to detect spoiled food before delivery.</p>
+      </div>
+      <div class="feature" data-aos="fade-left">
+        <img src="{{ url_for('static', filename='assets/icons/map.png') }}" alt="Geo Matching">
+        <h3>Geo-Matching</h3>
+        <p>Auto-match donations with local NGOs and volunteers.</p>
+      </div>
+      <div class="feature" data-aos="fade-right">
+        <img src="{{ url_for('static', filename='assets/icons/volunteer.png') }}" alt="Smart Routing">
+        <h3>Smart Routing</h3>
+        <p>Optimized volunteer delivery routes via smart algorithms.</p>
+      </div>
+      <div class="feature" data-aos="fade-left">
+        <img src="{{ url_for('static', filename='assets/icons/stats.png') }}" alt="Analytics">
+        <h3>Impact Analytics</h3>
+        <p>Track meals saved and lives impacted in real-time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up">
+    <p>© 2025 FoodNet | Built with 💚 for the community</p>
+  </footer>
+
+  <!-- JS Scripts -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  <!-- AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+    });
+  </script>
+
+  <!-- Scroll to Top Button -->
+  <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">⬆️</button>
+
+</body>
+</html>

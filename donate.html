@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate | FoodNet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  {% include 'navbar.html' %}
+
+  <!-- Hero Section -->
+  <section class="donate-hero">
+    <div class="donate-hero-overlay" data-aos="zoom-in">
+      <h1>Make a Difference</h1>
+      <p>Your small donation can feed many</p>
+    </div>
+  </section>
+
+  <!-- Category Buttons Section -->
+  <section class="donate-categories" data-aos="zoom-in-up">
+    <button>🍱 Food</button>
+    <button>👕 Clothes</button>
+    <button>💰 Money</button>
+    <button>📦 Other</button>
+  </section>
+
+  <!-- Donation Form Section -->
+  <form id="donationForm" class="form" method="POST" action="/submit-donation">
+  <label><i>👤</i> Name</label>
+  <input type="text" name="name" placeholder="Your Full Name" required>
+
+  <label><i>📞</i> Phone Number</label>
+  <input type="tel" name="phone" placeholder="Your Phone Number" required>
+
+  <label><i>📧</i> Email</label>
+  <input type="email" name="email" placeholder="Your Email Address" required>
+    
+  <label><i>🍱</i> Food Item</label>
+  <select name="food_item" required>
+    <option value="" disabled selected>Select Food Type</option>
+    <option value="Cooked Grains">Cooked Grains</option>
+    <option value="Fruits">Fruits</option>
+    <option value="Vegetables">Vegetables</option>
+    <option value="Snacks">Snacks</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <label><i>⏳</i> Expiry Date</label>
+  <input type="date" name="expiry_date" required>
+
+  <label><i>🔢</i> Quantity</label>
+  <input type="number" name="quantity" placeholder="Quantity (e.g. 10 Packs)" required>
+
+  <label><i>📍</i> Address</label>
+  <textarea name="address" placeholder="Your Pickup Address" rows="3" required></textarea>
+
+  <button type="submit">Donate Now</button>
+</form>
+
+
+  <!-- Impact Counters -->
+  <section class="impact-counters" id="impact" data-aos="fade-up">
+    <div class="counter-box">
+      <div class="counter" data-target="12500">0</div>
+      <p>Meals Donated</p>
+    </div>
+    <div class="counter-box">
+      <div class="counter" data-target="745">0</div>
+      <p>Volunteers Joined</p>
+    </div>
+    <div class="counter-box">
+      <div class="counter" data-target="980">0</div>
+      <p>Families Served</p>
+    </div>
+    <div class="counter-box">
+      <div class="counter" data-target="220">0</div>
+      <p>Pickup Requests</p>
+    </div>
+  </section>
+
+  <!-- Why Donate Cards -->
+  <section class="why-donate" data-aos="zoom-in">
+    <h2>Why Your Donation Matters</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <i class="fas fa-seedling"></i>
+        <h3>Reduce Waste</h3>
+        <p>Stop edible food from being thrown away.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-heart"></i>
+        <h3>Help Communities</h3>
+        <p>Support those in need near you.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-hand-holding-usd"></i>
+        <h3>Be the Change</h3>
+        <p>Every donation makes a real difference.</p>
+      </div>
+    </div>
+  </section>
+
+ {% include 'footer.html' %}
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+
+  <!-- Scroll-to-Top Button -->
+  <button onclick="scrollToTop()" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</body>
+</html>

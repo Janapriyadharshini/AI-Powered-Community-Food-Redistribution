@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | FoodNet</title>
+
+  <!-- Flask Static CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+</head>
+<body>
+
+<!-- Navbar -->
+  <header class="navbar" data-aos="fade-down">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="FoodNet Logo" class="logo">
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}" class="active">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    </nav>
+    <div id="theme-toggle" onclick="toggleTheme()">🌗</div>
+  </header> 
+
+  <!-- Register Form -->
+  <section class="login-section" style="background-image: url('{{ url_for('static', filename='assets/rg-bg.jpg') }}');">
+    <form method="POST" action="/register" class="login-container" data-aos="zoom-in">
+      <h2>Register for <span class="highlight">FoodNet</span></h2>
+
+      <div class="input-group">
+        <img src="{{ url_for('static', filename='assets/user-icon.png') }}" class="input-icon" />
+        <input type="text" name="username" placeholder="Enter your Username" required />
+      </div>
+
+      <div class="input-group">
+        <img src="{{ url_for('static', filename='assets/email-icon.png') }}" class="input-icon" />
+        <input type="email" name="email" placeholder="Enter your Email" required />
+      </div>
+
+      <div class="input-group">
+        <img src="{{ url_for('static', filename='assets/password-icon.png') }}" class="input-icon" />
+        <input type="password" name="password" placeholder="Create Password" required />
+      </div>
+
+      <button type="submit" class="login-btn">Register</button>
+      <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+    </form>
+  </section>
+  {% include 'footer.html' %}
+
+  <!-- Flask Static JS -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+</body>
+</html>

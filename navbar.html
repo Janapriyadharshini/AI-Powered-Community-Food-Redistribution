@@ -1,0 +1,22 @@
+<!-- templates/navbar.html -->
+<header class="navbar" data-aos="fade-down">
+    <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="FoodNet Logo" class="logo">
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      {% if 'username' in session %}
+        <a href="{{ url_for('donate') }}">Donate</a>
+        <a href="{{ url_for('volunteer') }}">Volunteer</a>
+        <a href="{{ url_for('available_donations') }}">View Donations</a>
+        <a href="{{ url_for('detect') }}">Detection</a>
+        <a href="{{ url_for('analytics') }}">Analytics</a>
+      {% endif %}
+      <a href="{{ url_for('about') }}">About</a>
+      {% if 'username' in session %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+    <div id="theme-toggle" onclick="toggleTheme()">🌗</div>
+</header>

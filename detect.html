@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detect | FoodNet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <!-- Navbar -->
+  {% include 'navbar.html' %}
+<!-- Hero Section -->
+  <section class="hero detect-hero">
+    <div class="hero-content" data-aos="fade-up">
+      <h1>Detect Food Spoilage</h1>
+      <p>Upload a food image to check if it's fresh or spoiled using our AI model</p>
+    </div>
+  </section>
+
+  <!-- Upload Form -->
+  <section class="form-section" data-aos="fade-up">
+  <form id="uploadForm" enctype="multipart/form-data">
+
+    <label for="image" class="upload-label">📷 Choose an image:</label>
+    <input type="file" id="image" name="image" accept="image/*" required><br><br>
+
+    <!-- Image preview -->
+    <div id="preview-container" style="display:none; margin-bottom: 20px;">
+      <img id="preview" src="" alt="Image Preview" style="max-width: 300px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+    </div>
+
+    <button type="submit" class="upload-btn">🔍 Detect</button>
+  </form>
+
+  <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+</section>
+{% include 'footer.html' %}
+
+
+  <!-- Scroll to Top -->
+  <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">⬆</button>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

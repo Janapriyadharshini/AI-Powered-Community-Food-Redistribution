@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Page-ku sariyana title vekirom -->
+  <title>Available Donations – FoodNet</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/logo.png') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  
+  <!-- Inga oru chinna style add panrom, card nalla theriyuradhukku -->
+  <style>
+    .donation-card {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 24px;
+        transition: transform 0.2s;
+    }
+    .donation-card:hover {
+        transform: translateY(-5px);
+    }
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        padding: 2rem;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Navbar - Idhu unga index.html-la irundhu eduthadhu -->
+  {% include 'navbar.html' %}
+
+  <!-- Main Content Section - Idhu dhaan puthu pagudhi -->
+  <section id="donations-list" style="padding-top: 100px;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h1 data-aos="fade-up">Food Available for Pickup</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Here is the list of all food items waiting for a volunteer.</p>
+    </div>
+
+    <!-- Donations Grid - Donation data inga dhaan kaatum -->
+    <div class="grid-container">
+
+        <!-- Python-la irundhu anupuna 'donations' list-la irukura ovvoru item-ukkum, -->
+        <!-- idhu oru puthu card-a create pannum. -->
+        {% for donation in donations %}
+        <div class="donation-card" data-aos="fade-up">
+            <h3>{{ donation.food_item }}</h3>
+            <p><strong>Quantity:</strong> {{ donation.quantity }}</p>
+            <p><strong>Expires On:</strong> {{ donation.expiry_date }}</p>
+            <hr style="margin: 12px 0;">
+            <p><strong>Pickup From:</strong></p>
+            <p>{{ donation.address }}</p>
+            <hr style="margin: 12px 0;">
+            <p style="font-size: 0.9em; color: #555;"><strong>Contact:</strong> {{ donation.name }} ({{ donation.phone }})</p>
+        </div>
+        {% endfor %}
+        
+        <!-- No donations message -->
+        {% if not donations %}
+          <p style="text-align: center; grid-column: 1 / -1;">Currently, there are no donations available. Please check back later!</p>
+        {% endif %}
+
+    </div>
+  </section>
+
+  {% include 'footer.html' %}
+
+  <!-- JS Scripts - Idhuvum apdiye dhaan -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  <!-- AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+    });
+  </script>
+
+  <!-- Scroll to Top Button -->
+  <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">⬆️</button>
+
+</body>
+</html>

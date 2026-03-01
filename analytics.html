@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analytics | FoodNet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  {% include 'navbar.html' %}
+  
+  <section class="donate-hero" style="background-image: url('{{ url_for('static', filename='assets/an-pg.png') }}');">
+    <div class="donate-hero-overlay" data-aos="zoom-in">
+      <h1>Impact Analytics</h1>
+      <p>Tracking the Change We've Made Together</p>
+    </div>
+  </section>
+<section class="impact-counters" id="impact" data-aos="fade-up">
+  <div class="counter-box">
+    <div id="meals-counter" class="counter">0</div>
+    <p>Meals Delivered</p>
+  </div>
+  <div class="counter-box">
+    <div id="donors-counter" class="counter">0</div>
+    <p>Registered Donors</p>
+  </div>
+  <div class="counter-box">
+    <div id="volunteers-counter" class="counter">0</div>
+    <p>Volunteers Active</p>
+  </div>
+  <div class="counter-box">
+    <div id="locations-counter" class="counter">0</div>
+    <p>Pickup Locations</p>
+  </div>
+</section>
+
+  <section class="chart-section" data-aos="fade-up">
+    <div class="chart-container" style="margin-top: 40px;"><h3>🥗 Food Category Contribution (Top 5)</h3><canvas id="foodPieChart"></canvas></div>
+    <div class="chart-container" style="margin-top: 40px;"><h3>📊 Area-wise Donations (Top 5)</h3><canvas id="cityBarChart"></canvas></div>
+  </section>
+
+  {% include 'footer.html' %}
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize AOS animation library<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  AOS.init();
+
+  const foodPieCtx = document.getElementById('foodPieChart').getContext('2d');
+  const cityBarCtx = document.getElementById('cityBarChart').getContext('2d');
+
+  const foodPieChart = new Chart(foodPieCtx, {
+    type: 'pie',
+    data: {
+      labels: [],
+      datasets: [{
+        data: [],
+        backgroundColor: ['#4CAF50', '#FF9800', '#03A9F4', '#FFEB3B', '#9C27B0']
+      }]
+    }
+  });
+
+  const cityBarChart = new Chart(cityBarCtx, {
+    type: 'bar',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Number of Donations',
+        data: [],
+        backgroundColor: '#2196F3'
+      }]
+    }
+  });
+
+  async function loadAnalyticsData() {
+    try {
+      const response = await fetch('/api/analytics-data');
+      const data = await response.json();
+
+      document.getElementById('meals-counter').innerText = data.mealsDelivered;
+      document.getElementById('donors-counter').innerText = data.registeredDonors;
+      document.getElementById('volunteers-counter').innerText = data.volunteersActive;
+      document.getElementById('locations-counter').innerText = data.pickupLocations;
+
+      foodPieChart.data.labels = data.foodCategoryLabels;
+      foodPieChart.data.datasets[0].data = data.foodCategoryValues;
+      foodPieChart.update();
+
+      cityBarChart.data.labels = data.cityLabels;
+      cityBarChart.data.datasets[0].data = data.cityValues;
+      cityBarChart.update();
+
+    } catch (error) {
+      console.error("Error loading analytics:", error);
+    }
+  }
+
+  loadAnalyticsData();
+});
+</script>
+  </script>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer | FoodNet</title>
+
+  <!-- CSS from static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+
+<body>
+
+  {% include 'navbar.html' %}
+
+  <section class="hero" style="background-image: url('{{ url_for('static', filename='assets/vol-bg.png') }}');">
+    <div class="overlay">
+      <h1 data-aos="fade-down">Become a Volunteer</h1>
+      <p data-aos="fade-up">Help us distribute food to those in need.</p>
+    </div>
+  </section>
+
+  <section class="form-section">
+   <form id="volunteerForm" class="form" method="POST" action="/submit-volunteer">
+  <h2>Join Our Team</h2>
+
+  <div class="form-group">
+    <label for="vname"><i class="fas fa-user"></i> Full Name</label>
+    <input type="text" id="vname" name="name" placeholder="Your Name" required>
+  </div>
+
+  <div class="form-group">
+    <label for="vemail"><i class="fas fa-envelope"></i> Email</label>
+    <input type="email" id="vemail" name="email" placeholder="Your Email" required>
+  </div>
+
+  <div class="form-group">
+    <label for="vphone"><i class="fas fa-phone"></i> Phone Number</label>
+    <input type="tel" id="vphone" name="phone" placeholder="Your Phone Number" required>
+  </div>
+
+  <div class="form-group">
+    <label for="varea"><i class="fas fa-map-marker-alt"></i> Preferred Area</label>
+    <input type="text" id="varea" name="area" placeholder="Area you can cover (e.g. Anna Nagar)" required>
+  </div>
+
+  <button type="submit" class="submit-btn">Submit</button>
+</form>
+
+  </section>
+
+  {% include 'footer.html' %}>
+
+  <!-- JS from static folder -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+</body>
+
+</html>
